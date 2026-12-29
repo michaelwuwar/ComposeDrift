@@ -1,0 +1,2 @@
+ComposeDrift packaging uses archive helpers and lifecycle templates adapted from CueWeir 1.0.1 and FrameLedger v1.0.0 (https://github.com/michaelwuwar/FrameLedger/tree/v1.0.0/packaging).
+See CueWeir-LICENSE.txt and FrameLedger-LICENSE.txt for the MIT notices.

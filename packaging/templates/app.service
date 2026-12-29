@@ -1,0 +1,35 @@
+[Unit]
+Description=ComposeDrift Compose comparison service
+Requires=@ID@.socket
+After=local-fs.target @ID@.socket
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=@ID@
+Group=@ID@
+WorkingDirectory=/usr/local/@ID@
+ExecStart=/usr/bin/python3 -IB /usr/local/@ID@/app/composedrift_server.py @ID@
+TimeoutStartSec=30
+TimeoutStopSec=10
+LimitNOFILE=65536
+UMask=0007
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/usr/local/@ID@
+LimitCORE=0
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

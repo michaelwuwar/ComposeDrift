@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>ComposeDrift</title>
+<link rel="stylesheet" href="style.css">
+<header><img src="composedrift.svg" width="42" alt=""><strong>ComposeDrift</strong><small>1.0.0</small>
+<nav><button id="lang">English</button>
+<a href="https://michaelwuwar.github.io/portfolio/composedrift/help/" target="_blank" rel="noreferrer" data-t="帮助|Help"></a>
+<button id="privacy" data-t="隐私政策|Privacy"></button></nav></header>
+<main>
+<h1 data-t="Docker Compose 升级变更对照与回滚检查台|Docker Compose upgrade review & rollback"></h1>
+<p><code>docker compose config --format json</code> · <span data-t="仅使用脱敏 JSON。发送前移除环境变量值，请自行清除其他字段中的敏感信息。|Use sanitized JSON only. Environment values are stripped before sending. Remove secrets from all other fields."></span></p>
+<div class="bar"><span data-t="载入示例|Load sample"></span>
+<button id="media" data-t="影音库升级|Media library"></button>
+<button id="backup" data-t="备份服务迁移|Backup migration"></button>
+<button id="clear" data-t="清空|Clear"></button></div>
+<section>
+<article><label for="baseline" data-t="01   基线|01   Baseline"></label><input type="file" accept=".json" aria-label="Baseline JSON">
+<textarea id="baseline" spellcheck="false" autocomplete="off" placeholder='{"services": {…}}'></textarea></article>
+<article><label for="target" data-t="02   升级目标|02   Target"></label><input type="file" accept=".json" aria-label="Target JSON">
+<textarea id="target" spellcheck="false" autocomplete="off" placeholder='{"services": {…}}'></textarea></article>
+</section>
+<div class="bar"><button id="compare" data-t="比较变更 →|Compare →"></button><output role="status"></output>
+<div id="downloads" hidden><button data-f="html" data-t="导出回滚检查单 HTML|Rollback checklist HTML"></button>
+<button data-f="json">JSON</button> <button data-f="csv">CSV</button></div></div>
+<div id="results"></div>
+</main>
+<dialog><form method="dialog"><button aria-label="Close">×</button></form><h2 data-t="隐私政策|Privacy Policy"></h2><div id="clauses"></div>
+<a href="https://michaelwuwar.github.io/portfolio/composedrift/privacy/" target="_blank" rel="noreferrer" data-t="在线查看|View online"></a></dialog>
+<script src="policy.js"></script><script src="app.js"></script>
+</html>
